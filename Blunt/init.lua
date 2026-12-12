@@ -64,12 +64,20 @@ function B.require(rel)
         warn("[Blunt] parse error " .. rel .. ": " .. tostring(err))
         return nil
     end
-    local ok, res = pcall(chunk, B)
+    local ok, fnOrMod = pcall(chunk)
     if not ok then
-        warn("[Blunt] runtime error " .. rel .. ": " .. tostring(res))
+        warn("[Blunt] runtime error " .. rel .. ": " .. tostring(fnOrMod))
         return nil
     end
-    return res
+    if type(fnOrMod) == "function" then
+        local ok2, mod = pcall(fnOrMod, B)
+        if not ok2 then
+            warn("[Blunt] module error " .. rel .. ": " .. tostring(mod))
+            return nil
+        end
+        return mod
+    end
+    return fnOrMod
 end
 
 function B.onUnload(fn) table.insert(B.cleanups, fn) end
