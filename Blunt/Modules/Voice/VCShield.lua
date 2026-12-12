@@ -1,5 +1,5 @@
 return function(B)
-    local U, E, C = B.Core.Util, B.Core.Env, B.Core.Config
+    local U, E = B.Core.Util, B.Core.Env
 
     local M = { tab = "Voice", _on = false, _thread = nil, _state = "unknown", _last = 0, _rejoins = 0 }
 

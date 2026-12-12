@@ -35,7 +35,7 @@ return function(B)
             BackgroundTransparency = 1, BorderSizePixel = 0,
             CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
             ScrollBarThickness = 3,
-        }, list and list.Parent or box)
+        }, box)
         U.list(list, 3)
         self.list = list
 

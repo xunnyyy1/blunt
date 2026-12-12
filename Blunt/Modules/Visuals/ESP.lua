@@ -1,6 +1,6 @@
 return function(B)
     local U, E = B.Core.Util, B.Core.Env
-    local M = { tab = "Visuals", _on = false, _box = true, _names = true, _hl = {} }
+    local M = { tab = "Visuals", _on = false, _hl = {} }
 
     local function clear()
         for _, h in pairs(M._hl) do U.destroy(h) end

@@ -1,20 +1,20 @@
 return function(B)
-    local U, E = B.Core.Util, B.Core.Env
+    local E = B.Core.Env
     local M = { tab = "Player" }
 
     function M:start()
-        self._conn = E.Input.WindowFocusReleased:Connect(function()
-            E.Services.VirtualUser:CaptureController()
-            E.Services.VirtualUser:ClickButton2(Vector2.zero)
+        self._focus = E.Input.WindowFocusReleased:Connect(function()
+            E.Virtual:CaptureController()
+            E.Virtual:ClickButton2(Vector2.zero)
         end)
         self._idle = E.LP.Idled:Connect(function()
-            E.Services.VirtualUser:CaptureController()
-            E.Services.VirtualUser:ClickButton2(Vector2.zero)
+            E.Virtual:CaptureController()
+            E.Virtual:ClickButton2(Vector2.zero)
         end)
     end
 
     function M:stop()
-        if self._conn then self._conn:Disconnect() end
+        if self._focus then self._focus:Disconnect() end
         if self._idle then self._idle:Disconnect() end
     end
 

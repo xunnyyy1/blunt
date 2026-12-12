@@ -47,7 +47,7 @@ return function(B)
         local animator = hum:FindFirstChildOfClass("Animator")
             or U.new("Animator", {}, hum)
         animator:Destroy()
-        animator = U.new("Animator", {}, hum)
+        U.new("Animator", {}, hum)
 
         local animate = char:FindFirstChild("Animate")
         if animate then animate:Destroy() end

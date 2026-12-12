@@ -88,7 +88,6 @@ return function(B)
                 }, card)
 
                 U.tween(card, 0.22, { BackgroundTransparency = 0.08 })
-                B.Core.Theme.sfx = B.Core.Theme.sfx
 
                 local closed = false
                 local function close()

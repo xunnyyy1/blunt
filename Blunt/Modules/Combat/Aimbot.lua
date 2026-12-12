@@ -1,11 +1,11 @@
 return function(B)
-    local U, E = B.Core.Util, B.Core.Env
+    local E = B.Core.Env
     local M = { tab = "Combat", _on = false, _fov = 120, _smooth = 0.25 }
 
     local function best()
         local cam = workspace.CurrentCamera
         local center = cam.ViewportSize / 2
-        local pick, bestD = nil, self and 1e9 or 1e9
+        local pick, bestD = nil, 1e9
         for _, p in ipairs(E.Players:GetPlayers()) do
             if p ~= E.LP and p.Character then
                 local head = p.Character:FindFirstChild("Head")
