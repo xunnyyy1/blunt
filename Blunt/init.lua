@@ -8,7 +8,7 @@ if ENV.Blunt and type(ENV.Blunt) == "table" and ENV.Blunt.Unload then
     pcall(ENV.Blunt.Unload)
 end
 
-local USER, REPO, BRANCH = "YOUR_USER", "YOUR_REPO", "main"
+local USER, REPO, BRANCH = "xunnyyy1", "blunt", "main"
 
 local RAW = ("https://raw.githubusercontent.com/%s/%s/%s/Blunt/")
     :format(USER, REPO, BRANCH)
