@@ -22,6 +22,7 @@ return function(B)
         self.frame = frame
 
         local top = U.new("Frame", {
+            Name = "Top",
             Size = UDim2.new(1, 0, 0, 44), BackgroundColor3 = T.surface,
             BackgroundTransparency = 0.35, BorderSizePixel = 0,
         }, frame)
@@ -139,12 +140,29 @@ return function(B)
         end
 
         self:buildSettings()
+        self.select = select
+        self:registerCommands()
+        if B.UI.CommandBar then B.UI.CommandBar:attach(self) end
         select(C:get("ui.tab", "Movement"))
 
         E.Input.InputBegan:Connect(function(i, gp)
             if gp then return end
             if i.KeyCode == Enum.KeyCode.RightShift then self:toggle() end
         end)
+    end
+    
+    function Wd:registerCommands()
+        local P = B.UI.Palette
+        if not P then return end
+        for _, name in ipairs(TABS) do
+            P:register("go " .. name:lower(), "open " .. name, function() self.select(name) end)
+        end
+        P:register("save", "flush config to disk", function() C:flush() end)
+        P:register("rejoin voice", "force a VC rejoin", function()
+            local v = B.Modules.VCShield
+            if v then v:leave(); task.wait(1); v:join() end
+        end)
+        P:register("unload", "close Blunt", function() B.Unload() end)
     end
 
     function Wd:buildSettings()

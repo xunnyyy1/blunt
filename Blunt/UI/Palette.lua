@@ -66,7 +66,7 @@ return function(B)
 
         E.Input.InputBegan:Connect(function(i, gp)
             if gp then return end
-            if i.KeyCode == Enum.KeyCode.Semicolon then
+            if i.KeyCode == Enum.KeyCode.Apostrophe then
                 self.open = not self.open
                 box.Visible = self.open
                 if self.open then

@@ -103,6 +103,7 @@ local MANIFEST = {
     { "UI", "Widgets.lua" },
     { "UI", "Window.lua" },
     { "UI", "Palette.lua" },
+    { "UI", "CommandBar.lua" },
 
     { "Modules", "Voice/VCShield.lua" },
     { "Modules", "Movement/Speed.lua" },
